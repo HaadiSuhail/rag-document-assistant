@@ -1,0 +1,262 @@
+# 📄 AI Document Assistant (RAG + Agent)
+
+A lightweight **Retrieval-Augmented Generation (RAG)** chatbot built with:
+
+* 🧠 Local LLM (Ollama - Qwen)
+* 📚 FAISS vector database
+* 🔍 Sentence embeddings (BGE)
+* 🤖 Simple agent with memory
+* 🎨 Streamlit chat interface
+
+---
+
+# 🚀 Features
+
+* Upload PDF / TXT / LOG files
+* Automatic chunking & indexing
+* Semantic + keyword hybrid retrieval
+* Query rewriting for better search
+* Conversational memory (agent-based)
+* Chat-style UI (like a messenger)
+
+---
+
+# 🧠 Architecture
+
+```text
+User → Streamlit UI
+      ↓
+Agent (memory + query understanding)
+      ↓
+RAG Pipeline
+    ├── Embeddings (BGE)
+    ├── FAISS Index
+    ├── Retrieval (top-k + reranking)
+    └── LLM (Qwen via Ollama)
+      ↓
+Answer
+```
+
+---
+
+# 📂 Project Structure
+
+```
+.
+├── app.py        # Streamlit UI
+├── agent.py      # Memory + reasoning layer
+├── rag.py        # Retrieval + generation logic
+├── docs.pkl      # Stored chunks
+├── faiss_index.bin
+```
+
+---
+
+# ⚙️ Setup
+
+### 1. Install dependencies
+
+```bash
+pip install streamlit faiss-cpu sentence-transformers pypdf
+```
+
+---
+
+### 2. Install Ollama
+
+Download from:
+https://ollama.com
+
+Run model:
+
+```bash
+ollama run qwen3:8b
+```
+
+---
+
+### 3. Run app
+
+```bash
+streamlit run app.py
+```
+
+---
+
+# 🧩 How it Works
+
+---
+
+## 1. Document Processing
+
+* Extract text from files
+* Clean text
+* Split into chunks
+
+```python
+chunk_size = 800
+overlap = 150
+```
+
+---
+
+## 2. Embeddings
+
+Each chunk → vector using:
+
+```python
+BAAI/bge-small-en
+```
+
+---
+
+## 3. Indexing
+
+Vectors stored in FAISS:
+
+```python
+IndexFlatL2
+```
+
+---
+
+## 4. Retrieval
+
+Steps:
+
+1. Query → embedding
+2. Similarity search (top-k)
+3. Keyword overlap scoring
+4. Rerank results
+
+---
+
+## 5. Generation
+
+LLM (Qwen) generates answer using:
+
+```text
+Context + Question → Answer
+```
+
+---
+
+## 6. Agent Layer
+
+* Stores conversation history
+* Builds contextual queries
+* Improves follow-up questions
+
+---
+
+# 🔧 Tunable Parameters
+
+---
+
+## 🧩 Chunking
+
+```python
+size = 800
+overlap = 150
+```
+
+* Larger → more context
+* Smaller → more precise
+
+---
+
+## 🔍 Retrieval
+
+```python
+k = 10        # initial candidates
+final_k = 3   # final chunks
+```
+
+* Increase `k` → better recall
+* Increase `final_k` → more context
+
+---
+
+## ⚖️ Scoring
+
+```python
+score = overlap - distance
+```
+
+* Combines:
+
+  * semantic similarity
+  * keyword matching
+
+---
+
+## 🤖 LLM
+
+```python
+temperature = 0.2
+```
+
+* Lower → factual
+* Higher → creative
+
+---
+
+## 🔁 Query Rewriting
+
+Improves retrieval:
+
+```python
+rewrite_query()
+```
+
+---
+
+## 🧠 Agent Memory
+
+```python
+self.memory[-2:]
+```
+
+* Controls how much conversation context is used
+
+---
+
+# ⚠️ Limitations
+
+* No long-term memory
+* Context window limited
+* No multi-step reasoning (ReAct loop not implemented)
+* Local LLM latency
+
+---
+
+# 🚀 Future Improvements
+
+* Add ReAct-style reasoning loop
+* Use better embedding model (bge-base / e5)
+* Add vector DB (Chroma / Weaviate)
+* Streaming responses
+* Multi-document source attribution
+
+---
+
+# 🎯 Key Learnings
+
+* RAG = retrieval + generation
+* Embeddings ≠ LLM
+* Agent = memory + decision layer
+* UI is separate from logic
+
+---
+
+# 💡 Summary
+
+This project demonstrates a complete **end-to-end RAG system** with:
+
+* local inference
+* semantic search
+* conversational memory
+
+Designed to mimic real-world AI assistants used in production.
+
+---
