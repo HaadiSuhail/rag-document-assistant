@@ -1,7 +1,5 @@
-# agent.py
-
-from rag import retrieve, generate_answer, rewrite_query
-
+from rag.retrieval import retrieve
+from rag.generation import rewrite_query, generate_answer
 
 class SimpleAgent:
     def __init__(self):
